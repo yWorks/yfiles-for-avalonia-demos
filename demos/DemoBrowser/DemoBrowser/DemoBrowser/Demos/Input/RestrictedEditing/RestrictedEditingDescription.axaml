@@ -1,0 +1,67 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.Input.RestrictedEditing.RestrictedEditingDescription">
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="10">
+      <TextBlock TextWrapping="Wrap" FontSize="16" FontWeight="Bold">Restricted Editing Demo</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        This demo shows how to restrict interactive editing while still using GraphEditorInputMode
+        for its non-editing features like, e.g., click-selecting items.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">More precisely, this demo shows how to</TextBlock>
+      <TextBlock TextWrapping="Wrap" Margin="10,0,0,0">- disable all interactive editing operations,</TextBlock>
+      <TextBlock TextWrapping="Wrap" Margin="10,0,0,0">- disable interactive editing operations except for moving items,</TextBlock>
+      <TextBlock TextWrapping="Wrap" Margin="10,0,0,0">- enable all interactive editing operations.</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        While the above editing schemes are fairly coarse-grained, GraphEditorInputMode actually
+        provides properties to enable or disable individual editing operations. Please see the
+        GraphEditorInputMode API documentation for a complete list of configuration options.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold">Editing Operations</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Choose one of the available editing schemes None, Moving Items, and All.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold">None</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        All interactive editing operations are disabled, i.e., it is not possible to interactively
+        modify the graph in any way: no node movement, no edge creation, no label editing, etc.
+        However, clicking on an item will still select the clicked item.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold">Moving Items</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Interactive editing is disabled except for moving items, i.e., it is possible to move
+        nodes, edges, or bends to new positions.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold">All</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        All interactive editing operations are enabled.
+      </TextBlock>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

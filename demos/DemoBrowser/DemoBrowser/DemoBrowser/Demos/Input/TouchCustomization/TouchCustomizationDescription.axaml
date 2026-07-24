@@ -1,0 +1,61 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.Input.TouchCustomization.TouchCustomizationDescription">
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="10">
+      <TextBlock TextWrapping="Wrap" FontSize="16" FontWeight="Bold">Touch Interaction Demo</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        This demo shows how a graph editor application can be optimized for touch devices.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold">Things to Try</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Change the "Snap Touch Panning" behavior in the sidebar and see how it affects graph panning.
+        Horizontal locks near-horizontal panning to the x-axis, Vertical to the y-axis, Both does both.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Change the "Start Touch Panning" behavior. One Finger starts panning with a single touch
+        and uses long press for editing. Two Fingers requires two fingers to pan, allowing immediate
+        edit gestures with one finger.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Navigate by dragging with one or two fingers (based on the panning option). Pinch-zoom with two fingers.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Select a node by tapping it. Drag the handles to resize. Drag the node to move it.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Long-press a graph item to open its context menu, or long-press the empty canvas to open
+        the background context menu.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Use the context menu to create edges, edit labels, delete elements, create bends, and more.
+      </TextBlock>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

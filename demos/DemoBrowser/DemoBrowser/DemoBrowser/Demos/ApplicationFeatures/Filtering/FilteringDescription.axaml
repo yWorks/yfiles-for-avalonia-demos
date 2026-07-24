@@ -1,0 +1,69 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.ApplicationFeatures.Filtering.FilteringDescription">
+  <StackPanel Classes="description">
+    <TextBlock Classes="h2">Filtering</TextBlock>
+    <TextBlock TextWrapping="Wrap">
+      This demo shows how to use <Run Classes="api">FilteredGraphWrapper</Run> to
+      selectively show and hide nodes and edges. Select items and click
+      <Run FontWeight="SemiBold">Filter Items</Run> to hide them, and
+      <Run FontWeight="SemiBold">Reset Filter</Run> to show all items again.
+    </TextBlock>
+    <TextBlock TextWrapping="Wrap">
+      The <Run Classes="api">FilteredGraphWrapper</Run> wraps a master graph and exposes
+      only those items for which the node and edge predicates return <Run FontStyle="Italic">true</Run>.
+      Calling <Run Classes="api">NodePredicateChanged</Run> or
+      <Run Classes="api">EdgePredicateChanged</Run> tells the wrapper to re-evaluate
+      its predicates and update the visible graph accordingly.
+    </TextBlock>
+
+    <TextBlock Classes="h3">Things to try</TextBlock>
+
+    <Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto,Auto">
+      <PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+      <PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+      <PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="2" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+      <TextBlock Grid.Column="1" Grid.Row="0" TextWrapping="Wrap">
+        Select one or more nodes or edges and click <Run FontWeight="SemiBold">Filter Items</Run>
+        to hide the selected items from the graph view.
+      </TextBlock>
+      <TextBlock Grid.Column="1" Grid.Row="1" TextWrapping="Wrap">
+        Click <Run FontWeight="SemiBold">Reset Filter</Run> to restore all previously
+        hidden items.
+      </TextBlock>
+      <TextBlock Grid.Column="1" Grid.Row="2" TextWrapping="Wrap">
+        Note that hidden items still exist in the master (wrapped) graph — only
+        the view is filtered, not the underlying data.
+      </TextBlock>
+    </Grid>
+  </StackPanel>
+</UserControl>

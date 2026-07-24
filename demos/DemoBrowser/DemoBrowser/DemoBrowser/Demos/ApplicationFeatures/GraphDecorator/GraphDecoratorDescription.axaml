@@ -1,0 +1,65 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.ApplicationFeatures.GraphDecorator.GraphDecoratorDescription">
+  <StackPanel Classes="description">
+    <TextBlock Classes="h2">Graph Decorator</TextBlock>
+    <TextBlock TextWrapping="Wrap">
+      This demo shows how to use the <Run Classes="api">IGraph.GetDecorator()</Run> API
+      to customize graph behavior. Here the port candidate provider is replaced to offer
+      different port sets depending on whether a node is a regular node or a group node.
+    </TextBlock>
+    <TextBlock Classes="h3">Things to Try</TextBlock>
+    <Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto,Auto">
+      <PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+      <PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+      <PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="2" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+      <TextBlock Grid.Column="1" Grid.Row="0" TextWrapping="Wrap">
+        Begin dragging a new edge from a regular node to see port candidates: existing ports, the node center, and shape geometry points.
+      </TextBlock>
+      <TextBlock Grid.Column="1" Grid.Row="1" TextWrapping="Wrap">
+        Begin dragging a new edge from a group node to see that only shape geometry candidates are offered.
+      </TextBlock>
+      <TextBlock Grid.Column="1" Grid.Row="2" TextWrapping="Wrap">
+        Create edges between nodes and observe that ports are kept even after the edge is removed, because auto-cleanup is disabled.
+      </TextBlock>
+    </Grid>
+    <TextBlock Classes="h3">How It Works</TextBlock>
+    <TextBlock TextWrapping="Wrap">
+      <Run Classes="api">IGraph.GetDecorator().Nodes.PortCandidateProvider.AddFactory</Run>
+      registers a factory that is called for each node when port candidates are needed.
+      For group nodes it returns only <Run Classes="api">IPortCandidateProvider.FromShapeGeometry</Run>;
+      for regular nodes it combines <Run Classes="api">FromExistingPorts</Run>,
+      <Run Classes="api">FromNodeCenter</Run>, and <Run Classes="api">FromShapeGeometry</Run>
+      via <Run Classes="api">PortCandidateProviders.Combine</Run>.
+    </TextBlock>
+  </StackPanel>
+</UserControl>

@@ -1,0 +1,50 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.LayoutFeatures.HierarchicalCompactGroups.HierarchicalCompactGroupsDescription">
+  <ScrollViewer>
+    <StackPanel Margin="10" Spacing="10">
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold" FontSize="16" Text="Hierarchical Layout — Compact Groups" />
+      <TextBlock TextWrapping="Wrap">
+        This demo shows how to configure a left-to-right HierarchicalLayout with compact group nodes.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="SemiBold">Key features:</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • GroupLayeringPolicy.RecursiveCompact — arranges group nodes recursively to minimize their width
+        in a left-to-right layout.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • CoordinateAssigner.GroupCompaction — compacts groups vertically, reducing group height.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="SemiBold">Things to Try:</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • Toggle "Compact Groups" in the toolbar to compare compact vs. standard group layouts.
+      </TextBlock>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

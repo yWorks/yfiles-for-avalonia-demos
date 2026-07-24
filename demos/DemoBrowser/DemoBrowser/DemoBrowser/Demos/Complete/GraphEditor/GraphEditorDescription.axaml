@@ -1,0 +1,295 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.Complete.GraphEditor.GraphEditorDescription">
+	<StackPanel Classes="description">
+		<TextBlock Classes="h2">Graph Editor Demo</TextBlock>
+
+		<TextBlock>
+			The Graph Editor demo exhibits a <Run Classes="api">GraphControl</Run>
+			which enables graph editing via the default
+			<Run Classes="api">GraphEditorInputMode</Run>.
+		</TextBlock>
+
+		<TextBlock Classes="h3">Creating Elements (Nodes, Vertices)</TextBlock>
+
+		<TextBlock>
+			Click on an empty location on the canvas.
+		</TextBlock>
+
+		<TextBlock Classes="h3">Creating Connections (Edges / Links)</TextBlock>
+
+		<TextBlock>
+			To begin creating an edge, hover over the source node to show the
+			ports (by default, there is only a single port at the node center).
+			Press the left mouse button on the displayed port, and start dragging.
+			Complete the edge creation by releasing the mouse button over a target
+			node. Abort edge creation by pressing the <Run Classes="key">Esc</Run> key.
+		</TextBlock>
+
+		<TextBlock Classes="h3">Creating Control Points (Bends)</TextBlock>
+
+		<TextBlock>
+			You can create control points during edge creation. While dragging
+			from the source node, release the mouse button and click on an empty
+			spot of the canvas to create a control point there. Undo control point
+			creation with right-click.
+		</TextBlock>
+
+		<TextBlock>
+			Control points can also be added to existing edges. Drag an edge at
+			the desired location to create a bend there.
+		</TextBlock>
+
+		<TextBlock Classes="h3">Creating and Editing Labels</TextBlock>
+
+		<TextBlock>
+			Press the <Run Classes="key">F2</Run> key while an element or
+			connection is selected, or double click on an element or connection.
+		</TextBlock>
+
+		<TextBlock Classes="h3">Panning and Zooming</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto,Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Move the diagram view by dragging the mouse with the
+				<Run Classes="key">Ctrl</Run> key held down.
+				Start dragging on an empty location on the canvas.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				Change the zoom factor with the mouse wheel or the
+				<InlineUIContainer>
+					<PathIcon Data="{StaticResource Icon.ZoomIn}" Foreground="{DynamicResource PrimaryTextBrush}"/>
+				</InlineUIContainer>
+				<InlineUIContainer>
+					<PathIcon Data="{StaticResource Icon.ViewFullSize}" Foreground="{DynamicResource PrimaryTextBrush}"/>
+				</InlineUIContainer>
+				<InlineUIContainer>
+					<PathIcon Data="{StaticResource Icon.ZoomOut}" Foreground="{DynamicResource PrimaryTextBrush}"/>
+				</InlineUIContainer>
+				buttons
+				in the toolbar. Display the entire diagram using the
+				<InlineUIContainer>
+					<PathIcon Data="{StaticResource Icon.CrossArrows}" Foreground="{DynamicResource PrimaryTextBrush}"/>
+				</InlineUIContainer>
+				button in the toolbar.
+			</TextBlock>
+		</Grid>
+
+		<TextBlock Classes="h3">Selection</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto,Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="2" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="3" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Select all objects by pressing <Run Classes="key">Ctrl</Run> + <Run Classes="key">A</Run>.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				Select a single object by clicking on it.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="2">
+				Select multiple objects by dragging the mouse over the canvas
+				and enclosing all desired elements within the selection rectangle.
+				Or use the <Run Classes="key">Ctrl</Run> key when clicking on a
+				node to add it to an existing selection.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="3">
+				Deselect all items by clicking on an empty part of the canvas.
+			</TextBlock>
+		</Grid>
+
+		<TextBlock Classes="h3">Moving Items</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Drag an item to move it to a new location.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				To move multiple objects at once, first select all of them and then drag.
+			</TextBlock>
+		</Grid>
+
+		<TextBlock Classes="h3">Removing Items</TextBlock>
+
+		<TextBlock>
+			Press the <Run Classes="key">Delete</Run> key to remove all
+			currently-selected items.
+		</TextBlock>
+
+		<TextBlock Classes="h3">Resizing Elements</TextBlock>
+
+		<TextBlock>
+			Select a node, then drag one of the resizing handles to change the size.
+		</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Hold <Run Classes="key">Shift</Run> to keep the aspect ratio for any node.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				Hold <Run Classes="key">Ctrl</Run> to resize around the node's center.
+			</TextBlock>
+		</Grid>
+
+		<TextBlock Classes="h3">Clipboard</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="2" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Cut selected elements by pressing
+				<Run Classes="key">Ctrl</Run> + <Run Classes="key">X</Run>.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				Copy selected elements to the clipboard by pressing
+				<Run Classes="key">Ctrl</Run> + <Run Classes="key">C</Run>.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="2">
+				Paste the clipboard's contents into the diagram by pressing
+				<Run Classes="key">Ctrl</Run> + <Run Classes="key">V</Run>.
+			</TextBlock>
+		</Grid>
+
+		<TextBlock Classes="h3">Undo/Redo</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Undo edit operations by pressing
+				<Run Classes="key">Ctrl</Run> + <Run Classes="key">Z</Run>.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				Redo undone operations by pressing
+				<Run Classes="key">Ctrl</Run> + <Run Classes="key">Y</Run>.
+			</TextBlock>
+		</Grid>
+
+		<TextBlock Classes="h3">Grouping</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="2" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Group selected nodes into a group node by pressing
+				<Run Classes="key">Ctrl</Run> + <Run Classes="key">G</Run>.
+				A group node sized to the initial contents is created.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				Add or remove a node from the group node by dragging it with
+				the <Run Classes="key">Ctrl</Run> key held down. The group
+				which will be the node's parent is indicated by highlighted corners.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="2">
+				Deleting a group node removes the group node but not its children.
+			</TextBlock>
+		</Grid>
+
+		<TextBlock Classes="h3">Collapsing and Expanding Groups</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Collapse an expanded group node by selecting it and pressing
+				<Run Classes="key">Alt</Run> + <Run Classes="key">⇽</Run>.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				Expand a collapsed group node by selecting it and pressing
+				<Run Classes="key">Alt</Run> + <Run Classes="key">→</Run>.
+			</TextBlock>
+		</Grid>
+
+		<TextBlock Classes="h3">Entering and Exiting Groups</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Enter a selected group node by pressing
+				<Run Classes="key">Alt</Run> + <Run Classes="key">↓</Run>.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				Exit a group node by pressing
+				<Run Classes="key">Alt</Run> + <Run Classes="key">↑</Run>.
+			</TextBlock>
+		</Grid>
+
+		<TextBlock Classes="h3">Orthogonal Edge Creation</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Switch orthogonal edges on/off using the button in the toolbar.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				Change the outgoing node side by pressing
+				<Run Classes="key">Space</Run> while creating an orthogonal edge
+				(before creating a bend).
+			</TextBlock>
+		</Grid>
+
+		<TextBlock Classes="h3">Snapping</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Switch snapping on/off using the button in the toolbar.
+				Drag nodes, edges, and bends near other graph elements to make
+				them snap.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				When snapping is enabled, orthogonal edge segments snap to
+				other graph elements during edge creation.
+			</TextBlock>
+		</Grid>
+
+		<TextBlock Classes="h3">Automatic Layout</TextBlock>
+
+		<TextBlock>
+			Try one of the provided automatic layout algorithm with the drop-down list
+			in the toolbar.
+		</TextBlock>
+
+	</StackPanel>
+</UserControl>

@@ -1,0 +1,159 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:yWorks.yFilesAvalonia.DemoBrowser.ViewModels"
+             xmlns:views="using:yWorks.yFilesAvalonia.DemoBrowser.Views"
+             mc:Ignorable="d" d:DesignWidth="1024" d:DesignHeight="600"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Views.MainView"
+             x:DataType="vm:MainViewModel"
+             Container.Name="window" Container.Sizing="Width">
+  <Design.DataContext>
+    <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+    <vm:MainViewModel />
+  </Design.DataContext>
+
+  <UserControl.Styles>
+    <StyleInclude Source="/Styles/DemoBrowser.axaml" />
+  </UserControl.Styles>
+
+  <DockPanel Background="{DynamicResource SecondaryBackgroundBrush}">
+    <Border Height="70" DockPanel.Dock="Top" Padding="8,8,10,8">
+      <StackPanel Orientation="Horizontal" Spacing="8" Classes="breadcrumbs">
+        <HyperlinkButton NavigateUri="https://www.yfiles.com/avalonia" Margin="15,0,0,0">
+          <HyperlinkButton.Template>
+            <ControlTemplate TargetType="HyperlinkButton">
+              <StackPanel Background="Transparent" Orientation="Horizontal" Spacing="8">
+                <Path Fill="{DynamicResource PrimaryTextBrush}" Height="40" Stretch="Uniform"
+                      Data="{StaticResource yFilesLogoGeometry}" />
+                <Path Fill="{DynamicResource PrimaryTextBrush}" Height="20" Stretch="Uniform" Classes="yfiles-text" />
+              </StackPanel>
+            </ControlTemplate>
+          </HyperlinkButton.Template>
+        </HyperlinkButton>
+
+        <PathIcon />
+
+        <Button Background="Transparent"
+                BorderThickness="0"
+                Command="{Binding ShowOverviewCommand}" Padding="0">
+          <TextBlock Classes="breadcrumb-part">Demos</TextBlock>
+        </Button>
+
+        <PathIcon IsVisible="{Binding !IsOverviewVisible}" />
+        <TextBlock Classes="demo-name" Text="{Binding SelectedDemo.Name}" IsVisible="{Binding !IsOverviewVisible}" />
+      </StackPanel>
+    </Border>
+
+    <Grid ColumnDefinitions="*,Auto" Classes="main-container">
+      <Border Grid.Column="0"
+              CornerRadius="16">
+        <Grid>
+          <views:DemoOverviewView x:Name="overviewView" IsVisible="{Binding $parent[UserControl].DataContext.IsOverviewVisible}" DataContext="{Binding OverviewViewModel}"/>
+
+          <Grid IsVisible="{Binding !IsOverviewVisible}">
+            <ContentControl Content="{Binding SelectedDemo.ViewModel}" x:Name="mainContent">
+              <ContentControl.Clip>
+                <RectangleGeometry Rect="{Binding ElementName=mainContent, Path=Bounds}" RadiusX="16" RadiusY="16" />
+              </ContentControl.Clip>
+            </ContentControl>
+
+            <Border Background="{DynamicResource ToolbarBackgroundBrush}"
+                    HorizontalAlignment="Center"
+                    Padding="18, 10"
+                    CornerRadius="100"
+                    VerticalAlignment="Top"
+                    Margin="0,20,0,0"
+                    Height="50"
+                    BoxShadow="0 5 20 #19000000, 0 3 10 #19000000, 0 1 5 #26000000">
+              <!-- Floating Graph View Toolbar -->
+              <StackPanel Orientation="Horizontal" Spacing="8">
+                <Button Width="20" Height="20" Classes="icon" Command="{Binding ZoomInCommand}">
+                  <PathIcon Data="{StaticResource Icon.ZoomIn}"
+                            Foreground="{DynamicResource IconColor}" Width="15" />
+                </Button>
+                <Button Width="20" Height="20" Classes="icon" Command="{Binding ResetZoomCommand}">
+                  <PathIcon Data="{StaticResource Icon.ViewFullSize}"
+                            Foreground="{DynamicResource IconColor}" Width="15" />
+                </Button>
+                <Button Width="20" Height="20" Classes="icon" Command="{Binding ZoomOutCommand}">
+                  <PathIcon Data="{StaticResource Icon.ZoomOut}"
+                            Foreground="{DynamicResource IconColor}" Width="15" />
+                </Button>
+                <Button Width="20" Height="20" Classes="icon" Command="{Binding FitContentCommand}">
+                  <PathIcon Data="{StaticResource Icon.CrossArrows}"
+                            Foreground="{DynamicResource IconColor}" Width="15" />
+                </Button>
+
+                <!-- Host for demo-specific toolbar items -->
+                <StackPanel x:Name="ToolbarPanel"
+                            Orientation="Horizontal"
+                            Spacing="8" />
+              </StackPanel>
+            </Border>
+          </Grid>
+        </Grid>
+      </Border>
+
+      <StackPanel Orientation="Horizontal"
+                  Grid.Column="1"
+                  Classes="right-sidebar"
+                  IsVisible="{Binding !IsOverviewVisible}"
+                  Margin="{OnPlatform Default='0', Browser='0,0,0,24'}">
+        <Border Padding="10"
+                CornerRadius="16"
+                Width="300"
+                Background="{DynamicResource PrimaryBackgroundBrush}"
+                IsVisible="{Binding ElementName=SidebarPanel, Path=!!Children.Count}"
+                Margin="0,0,8,0">
+          <!-- Inspector Panel -->
+          <Panel>
+            <ScrollViewer>
+              <StackPanel Spacing="8" x:Name="SidebarPanel" />
+            </ScrollViewer>
+          </Panel>
+        </Border>
+
+        <Border Padding="10"
+                CornerRadius="16"
+                Background="{DynamicResource PrimaryBackgroundBrush}">
+          <!-- Demo Text Description -->
+          <Panel Classes="demo-description" Width="400">
+            <ScrollViewer>
+              <StackPanel Spacing="15">
+                <ContentControl Content="{Binding SelectedDemo.DescriptionView}" />
+              </StackPanel>
+            </ScrollViewer>
+          </Panel>
+        </Border>
+      </StackPanel>
+    </Grid>
+  </DockPanel>
+</UserControl>

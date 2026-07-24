@@ -1,0 +1,57 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.LayoutFeatures.EdgeRouterFeature.EdgeRouterFeatureDescription">
+  <ScrollViewer>
+    <StackPanel Margin="10" Spacing="10">
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold" FontSize="16" Text="Edge Router" />
+      <TextBlock TextWrapping="Wrap">
+        This demo shows the key configuration options of the EdgeRouter algorithm.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="SemiBold">Features demonstrated:</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • Orthogonal routing style (default) with minimum edge and segment distances.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • Octilinear routing style for edges tagged "octilinear" (blue edges).
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • Target grouping: edges tagged "groupAtTarget" (pink) share the same entry point at the target node.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • Scope filtering: edges tagged "skipEdgeRouting" (orange) retain their current paths.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • Port candidates: nodes 5 and 7 restrict edge connections to left/right sides only.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • Grid routing with 10-pixel spacing and label-aware routing.
+      </TextBlock>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

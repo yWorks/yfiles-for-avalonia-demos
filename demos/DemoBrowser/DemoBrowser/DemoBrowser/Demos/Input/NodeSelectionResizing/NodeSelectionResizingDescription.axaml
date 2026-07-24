@@ -1,0 +1,68 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.Input.NodeSelectionResizing.NodeSelectionResizingDescription">
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="10">
+      <TextBlock TextWrapping="Wrap" FontSize="16" FontWeight="Bold">Node Selection Resizing Demo</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        This demo shows how to implement resizing handles for a selection of nodes. When multiple
+        nodes are selected, dragging the reshape handles will resize the selection as a whole.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontSize="16" FontWeight="Bold">Resize Mode</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Resize Nodes: Scales the selected items uniformly by scaling both the locations and the node sizes.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Scale Locations: Scales the item locations while preserving node sizes.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold">Things to Try</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Select a single item to get the default move and resize behavior.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Select multiple nodes and drag the handles to resize the selection.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Hold down Shift while resizing to preserve the aspect ratio. Hold Ctrl to resize around the center.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Switch between the two resize modes in the toolbar to see their effect.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Turn on orthogonal edge editing in the toolbar to see how it affects bend movement.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Turn on snapping in the toolbar to let the selected nodes snap to other items in the graph.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Make the selection rectangle very small or very large to see how resizing respects size constraints.
+      </TextBlock>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

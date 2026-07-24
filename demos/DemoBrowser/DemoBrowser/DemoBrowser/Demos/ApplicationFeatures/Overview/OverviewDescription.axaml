@@ -1,0 +1,64 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.ApplicationFeatures.Overview.OverviewDescription">
+  <StackPanel Classes="description">
+    <TextBlock Classes="h2">Overview Component Demo</TextBlock>
+    <TextBlock TextWrapping="Wrap">
+      This demo shows how to use the <Run Classes="api">GraphOverviewControl</Run> to display
+      a minimap overview of a large graph. The overview shows the full graph while the main
+      canvas shows only the current viewport, making it easy to navigate large diagrams.
+    </TextBlock>
+
+    <TextBlock Classes="h3">How It Works</TextBlock>
+    <TextBlock TextWrapping="Wrap">
+      A <Run Classes="api">GraphOverviewControl</Run> is added to the sidebar panel and linked
+      to the main <Run Classes="api">GraphControl</Run>. It continuously mirrors the graph
+      content and renders a viewport indicator rectangle showing the currently visible area.
+    </TextBlock>
+
+    <TextBlock Classes="h3">Things to Try</TextBlock>
+    <Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto,Auto">
+      <PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+      <PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+      <PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="2" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+      <TextBlock Grid.Column="1" Grid.Row="0" TextWrapping="Wrap">
+        Pan and zoom the main graph view and observe the viewport indicator updating in the overview panel.
+      </TextBlock>
+      <TextBlock Grid.Column="1" Grid.Row="1" TextWrapping="Wrap">
+        Click and drag inside the overview control to navigate to different parts of the graph.
+      </TextBlock>
+      <TextBlock Grid.Column="1" Grid.Row="2" TextWrapping="Wrap">
+        Note the four corner nodes placed far outside the initial viewport to illustrate the content bounds.
+      </TextBlock>
+    </Grid>
+  </StackPanel>
+</UserControl>

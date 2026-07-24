@@ -1,0 +1,59 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <LangVersion>default</LangVersion>
+    <RootNamespace>yWorks.yFilesAvalonia.DemoBrowser</RootNamespace>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+    <IsTrimmable>true</IsTrimmable>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <AvaloniaResource Include="Assets/**" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Remove="Demos/Complete/OrgChart/orgchart-data.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="12.0.*" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.0.*" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.0.*" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.0" />
+    <!--Condition below is needed to remove AvaloniaUI.DiagnosticsSupport package from build output in Release configuration.-->
+    <PackageReference Condition="'$(Configuration)' == 'Debug'" Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="yWorks.yFilesForAvalonia" Version="1.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="Demos/Complete/OrgChart/Model/orgchart-data.json" />
+    <EmbeddedResource Include="Demos/Input/ReshapeHandleProvider/sample.graphml" />
+    <EmbeddedResource Include="../../../../lib/yWorks.yFilesForAvalonia.DevelopmentLicense.xml" Condition="Exists('../../../../lib/yWorks.yFilesForAvalonia.DevelopmentLicense.xml')" />
+    <EmbeddedResource Include="../../../../lib/yWorks.yFilesForAvalonia.License.xml" Condition="Exists('../../../../lib/yWorks.yFilesForAvalonia.License.xml') And !Exists('../../../../lib/yWorks.yFilesForAvalonia.DevelopmentLicense.xml')" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Update="Demos/Complete/OrgChart/Views/OrgChartDemoView.axaml.cs">
+      <DependentUpon>OrgChartDemoView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Demos/Complete/Sankey/SankeyDescription.axaml.cs">
+      <DependentUpon>SankeyDescription.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Demos/LayoutFeatures/CompactDiskGroups/CompactDiskGroupsDescription.axaml.cs">
+      <DependentUpon>CompactDiskGroupsDescription.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Demos/Style/ThemeVariants/Views/ThemeVariantsDemoView.axaml.cs">
+      <DependentUpon>ThemeVariantsDemoView.axaml</DependentUpon>
+    </Compile>
+    <Compile Update="Demos/View/LargeTree/LargeTreeDescription.axaml.cs">
+      <DependentUpon>LargeTreeDescription.axaml</DependentUpon>
+    </Compile>
+  </ItemGroup>
+  <!--The following target ensures that the project will build even when the ZIP file has been-->
+  <!--extracted with Explorer or another tool that retains the origin zone marker for the files.-->
+  <!--If that does not work, an error message will be shown in Visual Studio's Error List.-->
+  <!--See http://kb.yworks.com/article/736 for details.-->
+  <Target Name="BeforeBuild" Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <Exec Command="if exist &quot;%(Reference.HintPath)&quot; (&gt;nul 2&gt;nul (&gt;nul 2&gt;nul findstr ZoneId&lt;&quot;%(Reference.HintPath):Zone.Identifier&quot;) &amp;&amp; ((&gt;nul 2&gt;nul powershell -noprofile -nologo -command &quot;Unblock-File '%(Reference.HintPath)'&quot;) || (2&gt;nul type nul &gt;&quot;%(Reference.HintPath):Zone.Identifier&quot;) || (&lt;nul &gt;&amp;2 set /p _=Err&amp;&gt;&amp;2 echo or: The file @(Reference) originates from the Internet Zone and prevents compilation. Please unblock it manually in its properties. See the Knowledge Base at http://kb.yworks.com/article/736.)))" IgnoreExitCode="True" />
+  </Target>
+</Project>

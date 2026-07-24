@@ -1,0 +1,66 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.Input.LassoSelection.LassoSelectionDescription">
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="10">
+      <TextBlock TextWrapping="Wrap" FontSize="16" FontWeight="Bold">Lasso Selection Demo</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        This demo shows how to use LassoSelectionInputMode to select graph elements by drawing
+        a lasso around them.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold">Things to Try</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Free-hand Selection: Draw a free-form shape around elements by dragging the mouse.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Polyline Selection: Create a polygon by clicking to add points. Double-click to complete the selection.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Marquee Selection: Use the traditional rectangular selection by dragging the mouse.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold">Node Selection Modes</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Choose how nodes are considered selected by the selection tool:
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Fully Contained: Nodes are selected only if fully contained within the selection area.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Intersected: Nodes are selected if they intersect or are fully contained within the selection area.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Center Contained: Nodes are selected only if their center point is contained within the selection area.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Finish Radius: Adjust the radius around the starting point where the lasso can be closed.
+        When dragging the lasso near the starting point, a circle with the corresponding radius is highlighted.
+      </TextBlock>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

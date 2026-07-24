@@ -1,0 +1,82 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.Style.ControlStyles.ControlStylesDescription">
+	<StackPanel Classes="description">
+		<TextBlock Classes="h2">Control Styles Demo</TextBlock>
+		<TextBlock>
+			This demo shows how to use the
+			<Run FontStyle="Italic">Control</Run>-based styles to create visualizations for nodes, labels, ports, and edges through
+			<Run FontStyle="Italic">XAML</Run>.
+		</TextBlock>
+
+		<TextBlock Classes="h3">Things to try</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="2" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="3" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="4" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="5" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="6" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Create new nodes by clicking on empty areas in the canvas.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				Create new edges starting from blue customer nodes to orange product 
+				nodes by dragging. Observe the custom highlighting effect.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="2">
+				Use the keyboard to navigate between nodes. Hold the control key to see 
+				the custom focus indicator.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="3">
+				Load and save the graph and inspect the resulting GraphML. Observe the 
+				automatic serialization of the business model data in the resulting or 
+				bundled GraphML file.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="4">
+				Take a look at the <Run FontStyle="Italic">XAML</Run> sources and see 
+				how the visualizations have been implemented.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="5">
+				Take a closer look at the edges and observe the Avalonia-based animation 
+				as well as the behavior of the labels rendering when the labels rotate 
+				and flip.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="6">
+				Select nodes and labels by clicking on them and observe the change in 
+				the style.
+			</TextBlock>
+		</Grid>
+	</StackPanel>
+</UserControl>

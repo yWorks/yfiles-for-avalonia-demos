@@ -1,0 +1,57 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.LayoutFeatures.HierarchicalFeature.HierarchicalFeatureDescription">
+  <ScrollViewer>
+    <StackPanel Margin="10" Spacing="10">
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold" FontSize="16" Text="Hierarchical Layout" />
+      <TextBlock TextWrapping="Wrap">
+        This demo showcases the key configuration options of the HierarchicalLayout algorithm.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="SemiBold">Features demonstrated:</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • Bottom-to-top layout orientation.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • Bottom-aligned nodes within each layer (useful for varying node heights).
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • Octilinear routing style for edges tagged "octilinear" (green edges).
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • Critical path prioritization for straighter routing of orange edges.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • Port candidates: forces edges to connect to specific sides of their source/target nodes (red edges).
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • The Coordinate assigner configuration forces edges to be straightened (blue edges).
+      </TextBlock>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

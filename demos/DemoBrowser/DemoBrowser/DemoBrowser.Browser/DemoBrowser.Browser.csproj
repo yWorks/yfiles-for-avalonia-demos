@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <PropertyGroup>
+    <TargetFramework>net10.0-browser</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <RootNamespace>yWorks.yFilesAvalonia.$(MSBuildProjectName)</RootNamespace>
+    <!-- Publish with AOT compilation to WebAssembly. This does *not* affect launching from the browser, even in Release mode -->
+    <!-- See https://learn.microsoft.com/en-us/aspnet/core/blazor/webassembly-build-tools-and-aot?view=aspnetcore-10.0 -->
+    <RunAOTCompilation>true</RunAOTCompilation>
+    <!-- See https://learn.microsoft.com/en-us/aspnet/core/blazor/performance/webassembly-runtime-performance?view=aspnetcore-10.0#trim-net-il-after-ahead-of-time-aot-compilation -->
+    <!-- Seems to break things -->
+    <WasmStripILAfterAOT>false</WasmStripILAfterAOT>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+  <!-- See https://learn.microsoft.com/en-us/aspnet/core/blazor/performance/webassembly-browser-developer-tools-diagnostics?view=aspnetcore-10.0  -->
+  <PropertyGroup Condition=" '$(EnableProfiling)' == 'true' ">
+    <SampleIntervalMs>10</SampleIntervalMs>
+    <!-- Default: 10 -->
+    <WasmProfilers>browser:interval=$(SampleIntervalMs)</WasmProfilers>
+    <WasmNativeStrip>false</WasmNativeStrip>
+    <WasmNativeDebugSymbols>true</WasmNativeDebugSymbols>
+    <WasmDebugLevel>0</WasmDebugLevel>
+  </PropertyGroup>
+  <ItemGroup />
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Browser" Version="12.0.*" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../DemoBrowser/DemoBrowser.csproj" />
+  </ItemGroup>
+  <!--The following target ensures that the project will build even when the ZIP file has been-->
+  <!--extracted with Explorer or another tool that retains the origin zone marker for the files.-->
+  <!--If that does not work, an error message will be shown in Visual Studio's Error List.-->
+  <!--See http://kb.yworks.com/article/736 for details.-->
+  <Target Name="BeforeBuild" Condition="$([MSBuild]::IsOSPlatform('Windows'))">
+    <Exec Command="if exist &quot;%(Reference.HintPath)&quot; (&gt;nul 2&gt;nul (&gt;nul 2&gt;nul findstr ZoneId&lt;&quot;%(Reference.HintPath):Zone.Identifier&quot;) &amp;&amp; ((&gt;nul 2&gt;nul powershell -noprofile -nologo -command &quot;Unblock-File '%(Reference.HintPath)'&quot;) || (2&gt;nul type nul &gt;&quot;%(Reference.HintPath):Zone.Identifier&quot;) || (&lt;nul &gt;&amp;2 set /p _=Err&amp;&gt;&amp;2 echo or: The file @(Reference) originates from the Internet Zone and prevents compilation. Please unblock it manually in its properties. See the Knowledge Base at http://kb.yworks.com/article/736.)))" IgnoreExitCode="True" />
+  </Target>
+  <ItemGroup>
+    <EmbeddedResource Include="../../../../lib/yWorks.yFilesForAvalonia.DevelopmentLicense.xml" Condition="Exists('../../../../lib/yWorks.yFilesForAvalonia.DevelopmentLicense.xml')" />
+    <EmbeddedResource Include="../../../../lib/yWorks.yFilesForAvalonia.License.xml" Condition="Exists('../../../../lib/yWorks.yFilesForAvalonia.License.xml') And !Exists('../../../../lib/yWorks.yFilesForAvalonia.DevelopmentLicense.xml')" />
+  </ItemGroup>
+</Project>

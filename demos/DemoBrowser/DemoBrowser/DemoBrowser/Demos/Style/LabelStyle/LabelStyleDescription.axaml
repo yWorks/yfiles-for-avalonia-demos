@@ -1,0 +1,73 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.Style.LabelStyle.LabelStyleDescription">
+	<StackPanel Classes="description">
+		<TextBlock Classes="h2">Label Style Demo</TextBlock>
+		<TextBlock>
+			This demo shows the most important configuration options for the
+			built-in LabelStyle class.
+		</TextBlock>
+
+		<TextBlock Classes="h3">Things to try</TextBlock>
+
+		<Grid Margin="15,0,0,15" ColumnDefinitions="20,*" RowDefinitions="Auto,Auto,Auto,Auto">
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="0" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="1" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="2" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<PathIcon Data="{StaticResource Icon.Bullet}" Grid.Row="3" Height="6" VerticalAlignment="Top" Margin="0,7,0,0"/>
+			<TextBlock Grid.Column="1" Grid.Row="0">
+				Observe the various pre-configured label styles that are using
+				different label <Run FontStyle="Italic">shapes,</Run> different
+				<Run FontStyle="Italic">colors, fonts</Run> and other settings.
+				Hover over a label to get a tool tip that lists the configured
+				properties.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="1">
+				Double-click a label of the orange node to change its text and
+				observe the resize behavior. Note that all other labels are not
+				editable.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="2">
+				Take a look at labels showing the
+				<Run FontStyle="Italic">text alignment</Run> features. This
+				comes into play when the preferred size of the label is larger
+				than the size needed for the text.
+			</TextBlock>
+			<TextBlock Grid.Column="1" Grid.Row="3">
+				The three light-blue node labels on the right show the effects
+				of <Run FontStyle="Italic">text wrapping</Run> and
+				<Run FontStyle="Italic">text trimming</Run> for labels whose size is
+				smaller than the size needed for displaying the whole text.
+			</TextBlock>
+		</Grid>
+	</StackPanel>
+</UserControl>

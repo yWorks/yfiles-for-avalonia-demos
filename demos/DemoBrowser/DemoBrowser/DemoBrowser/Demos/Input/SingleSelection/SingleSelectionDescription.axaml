@@ -1,0 +1,65 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.Input.SingleSelection.SingleSelectionDescription">
+  <ScrollViewer>
+    <StackPanel Margin="20" Spacing="10">
+      <TextBlock TextWrapping="Wrap" FontSize="16" FontWeight="Bold">Single Selection Demo</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        This demo shows how to configure GraphEditorInputMode for single selection mode.
+        In this mode, only one graph item can be selected at a time.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold">Things to Try</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Toggle Single Selection Mode: Use the toolbar toggle button to switch between single
+        selection and regular selection modes.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Toggle Selection State: Select a single node and toggle its selection state by pressing
+        Ctrl+Space. This works in both single selection and regular mode due to a custom command binding.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Move Node Focus: Move the node focus (indicated by a thin dashed line) by holding down Ctrl
+        and pressing an arrow key. Toggle the selection state of the focused item by pressing Ctrl+Space.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold">Features of Single Selection Mode</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Disabled Marquee Selection: Try to drag the mouse over a set of nodes to select them —
+        this won't work in single selection mode.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Disabled Multi-Selection: Try to extend the selection by holding the Ctrl key while clicking
+        another node — this won't work in single selection mode.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        Disabled Select All: Try to select all nodes by pressing Ctrl+A — this won't work in single
+        selection mode.
+      </TextBlock>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

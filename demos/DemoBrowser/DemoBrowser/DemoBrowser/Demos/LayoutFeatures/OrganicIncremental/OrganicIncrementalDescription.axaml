@@ -1,0 +1,53 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Demos.LayoutFeatures.OrganicIncremental.OrganicIncrementalDescription">
+  <ScrollViewer>
+    <StackPanel Margin="10" Spacing="10">
+      <TextBlock TextWrapping="Wrap" FontWeight="Bold" FontSize="16" Text="Organic Layout — Incremental Mode" />
+      <TextBlock TextWrapping="Wrap">
+        This demo shows how to run the OrganicLayout in incremental mode, integrating new nodes
+        into an existing layout without repositioning the static nodes.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        The blue nodes are the incremental nodes that get repositioned. The other static nodes keep
+        their pre-defined positions. Additionally, nodes that are close to the incremental nodes
+        are also allowed to move slightly to accommodate the new structure.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap" FontWeight="SemiBold">Key API:</TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • OrganicLayoutData.Scope.Nodes.Predicate — specifies which nodes should be laid out.
+          Note, that using Scope.ScopeModes overrides the assignments of Scope.Nodes.
+      </TextBlock>
+      <TextBlock TextWrapping="Wrap">
+        • OrganicLayoutData.Scope.ScopeModes = IncludeCloseNodes — also repositions nodes
+        that are neighbors of the incremental nodes for a smoother integration.
+      </TextBlock>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

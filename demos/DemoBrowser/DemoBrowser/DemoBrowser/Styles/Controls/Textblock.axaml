@@ -1,0 +1,123 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+	<Design.PreviewWith>
+		<Border Padding="20">
+			<!-- Add Controls for Previewer Here -->
+			<StackPanel Classes="description">
+				<TextBlock Text="This is a Headline!" Classes="h1" />
+				<TextBlock Text="This is a normal textblock!" />
+				<TextBlock Text="This is a menu label textblock!" Classes="menu-label"/>
+				<TextBlock>Some text with a <Run Classes="key">key</Run>
+			</TextBlock>
+				<ItemsControl Classes="description-list">
+					<TextBlock Text="This is a Headline!" Classes="h1" />
+					<TextBlock Text="This is a normal textblock!" />
+					<TextBlock Text="This is a menu label textblock!" Classes="menu-label"/>
+				</ItemsControl>
+			</StackPanel>
+		</Border>
+	</Design.PreviewWith>
+
+	<Style Selector="StackPanel.description">
+		<Setter Property="Spacing" Value="8"/>
+	</Style>
+	
+	<Style Selector=".demo-description TextBlock">
+		<Setter Property="TextWrapping" Value="Wrap"/>
+		<Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}"/>
+		<Setter Property="FontSize" Value="16"/>
+	</Style>
+
+	<Style Selector="TextBlock.h1">
+		<Setter Property="FontWeight" Value="Bold" />
+		<Setter Property="FontSize" Value="23" />
+		<Setter Property="Foreground" Value="{DynamicResource AccentOne}" />
+		<Setter Property="Margin" Value="0,5,0,10" />
+	</Style>
+
+	<Style Selector="TextBlock.h2">
+		<Setter Property="FontWeight" Value="Bold" />
+		<Setter Property="FontSize" Value="22.4" />
+		<Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+		<Setter Property="Margin" Value="0,20,0,10" />
+	</Style>
+
+	<Style Selector="TextBlock.h3">
+		<Setter Property="FontWeight" Value="Bold" />
+		<Setter Property="FontSize" Value="20" />
+		<Setter Property="Foreground" Value="{DynamicResource PrimaryTextBrush}" />
+		<Setter Property="Margin" Value="0,20,0,10" />
+	</Style>
+
+	<Style Selector="TextBlock.menu-label">
+		<Setter Property="VerticalAlignment" Value="Center"/>
+	</Style>
+
+	<Style Selector="TextBlock.menu-slider-label">
+		<Setter Property="Margin" Value="5,0,0,0" />
+		<Setter Property="VerticalAlignment" Value="Center"/>
+		<Setter Property="HorizontalAlignment" Value="Right"/>
+	</Style>
+
+	<Style Selector="Run.key">
+		<Setter Property="Background" Value="{DynamicResource ToolbarBackgroundBrush}"/>
+		<Setter Property="FontWeight" Value="Bold"/>
+	</Style>
+
+	<Style Selector="ItemsControl.description-list">
+		<Setter Property="Margin" Value="15,15,0,15"/>
+		<Setter Property="ItemsPanel">
+			<Setter.Value>
+				<ItemsPanelTemplate>
+					<StackPanel Spacing="8"/>
+				</ItemsPanelTemplate>
+			</Setter.Value>
+		</Setter>
+		<Setter Property="ItemTemplate">
+			<Setter.Value>
+				<DataTemplate>
+					<StackPanel Orientation="Horizontal">
+						<Image>
+							<Image.Source>
+								<DrawingImage>
+									<GeometryDrawing Brush="{DynamicResource PrimaryTextBrush}">
+										<GeometryDrawing.Geometry>
+											<EllipseGeometry Center="5,5" RadiusX="3" RadiusY="3"/>
+										</GeometryDrawing.Geometry>
+									</GeometryDrawing>
+								</DrawingImage>
+							</Image.Source>
+						</Image>
+						<ContentPresenter />
+					</StackPanel>
+				</DataTemplate>
+			</Setter.Value>
+		</Setter>
+	</Style>
+</Styles>

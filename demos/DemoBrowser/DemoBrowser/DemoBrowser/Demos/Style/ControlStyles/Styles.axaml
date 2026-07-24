@@ -1,0 +1,300 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<Styles
+  xmlns="https://github.com/avaloniaui"
+  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+  xmlns:ControlStyles="clr-namespace:yWorks.yFilesAvalonia.DemoBrowser.Demos.Style.ControlStyles"
+  xmlns:yav="http://www.yworks.com/xml/yfiles-for-avalonia/1.0/xaml">
+
+  <Design.PreviewWith>
+    <StackPanel Orientation="Horizontal" Spacing="10" Margin="10">
+      <yav:NodeControl Classes="customer" VerticalAlignment="Center">
+        <ControlStyles:Customer Name="Sample Customer" Id="42" Location="Your computer" />
+      </yav:NodeControl>
+      <yav:NodeControl Classes="product" VerticalAlignment="Center">
+        <ControlStyles:Product Name="Sample Product" Id="42" InStock="True" />
+      </yav:NodeControl>
+      <yav:LabelControl VerticalAlignment="Center" LabelText="Label text">
+        <ControlStyles:Relation>
+          <ControlStyles:Relation.Product>
+            <ControlStyles:Product Name="Sample Product" Id="42" InStock="True" />
+          </ControlStyles:Relation.Product>
+          <ControlStyles:Relation.Customer>
+            <ControlStyles:Customer Name="Sample Customer" Id="42" Location="Your computer" />
+          </ControlStyles:Relation.Customer>
+        </ControlStyles:Relation>
+      </yav:LabelControl>
+      <yav:PortControl VerticalAlignment="Center" Width="10" Height="10"/>
+    </StackPanel>
+  </Design.PreviewWith>
+
+
+  <Style Selector="yav|NodeControl">
+    <Setter Property="MinHeight" Value="80" />
+    <Setter Property="Foreground" Value="Black" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="Template">
+      <ControlTemplate TargetType="yav:NodeControl">
+        <Border x:Name="border"
+                CornerRadius="5"
+                Background="{TemplateBinding Background}"
+                BorderThickness="{TemplateBinding BorderThickness}"
+                BorderBrush="{TemplateBinding BorderBrush}">
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Transitions">
+      <Setter.Value>
+        <Transitions>
+          <ThicknessTransition Property="BorderThickness" Duration="0:0:0.2" />
+          <BrushTransition Property="BorderBrush" Duration="0:0:0.2" />
+        </Transitions>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style Selector="yav|NodeControl.customer">
+    <Setter Property="ContentTemplate">
+      <DataTemplate DataType="ControlStyles:Customer">
+        <StackPanel>
+          <Border Background="#40FFFFFF" CornerRadius="5,5,0,0" Padding="0,10">
+            <TextBlock
+              Text="{Binding Name}"
+              TextAlignment="Center"
+              HorizontalAlignment="Center"
+              FontSize="13" />
+          </Border>
+
+          <StackPanel Margin="10,2">
+            <StackPanel.Styles>
+              <Style Selector="TextBlock">
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+              </Style>
+            </StackPanel.Styles>
+            <TextBlock>
+              <Run FontWeight="Bold">Id: </Run>
+              <Run Text="{Binding Id}" />
+            </TextBlock>
+            <TextBlock>
+              <Run FontWeight="Bold">Location: </Run>
+              <Run Text="{Binding Location}" />
+            </TextBlock>
+          </StackPanel>
+        </StackPanel>
+      </DataTemplate>
+    </Setter>
+    <Setter Property="Background">
+      <Setter.Value>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Offset="0" Color="#FFCCFFFF" />
+          <GradientStop Offset="1" Color="#FF249AE7" />
+        </LinearGradientBrush>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style Selector="yav|NodeControl.product">
+    <Setter Property="ContentTemplate">
+      <DataTemplate DataType="ControlStyles:Product">
+        <StackPanel>
+          <Border Background="#40FFFFFF" CornerRadius="5,5,0,0" Padding="0,10">
+            <TextBlock
+              Text="{Binding Name}"
+              TextAlignment="Center"
+              HorizontalAlignment="Center"
+              FontSize="13" />
+          </Border>
+
+          <StackPanel Margin="10,2">
+            <StackPanel.Styles>
+              <Style Selector="TextBlock">
+                <Setter Property="FontWeight" Value="Normal" />
+                <Setter Property="TextTrimming" Value="CharacterEllipsis" />
+              </Style>
+            </StackPanel.Styles>
+            <TextBlock>
+              <Run FontWeight="Bold">Id: </Run>
+              <Run Text="{Binding Id}" />
+            </TextBlock>
+            <StackPanel Orientation="Horizontal">
+              <TextBlock FontWeight="Bold" VerticalAlignment="Center">In Stock: </TextBlock>
+              <CheckBox IsChecked="{Binding InStock}" IsEnabled="False" VerticalAlignment="Center" Margin="5,0,0,0"></CheckBox>
+            </StackPanel>
+          </StackPanel>
+        </StackPanel>
+      </DataTemplate>
+    </Setter>
+    <Setter Property="Background">
+      <Setter.Value>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Offset="0" Color="#FFFFDD33" />
+          <GradientStop Offset="1" Color="#FFFF7733" />
+        </LinearGradientBrush>
+      </Setter.Value>
+    </Setter>
+  </Style>
+
+  <Style Selector="yav|NodeControl:selected">
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <Style Selector="yav|NodeControl:focused /template/ Border#border">
+    <Setter Property="BorderBrush" Value="Black" />
+  </Style>
+
+  <Style Selector="yav|NodeControl:highlighted /template/ Border#border">
+    <Setter Property="BoxShadow" Value="0 0 20 0 Orange" />
+  </Style>
+
+  <Style Selector="yav|LabelControl">
+    <Setter Property="Foreground" Value="Black" />
+    <Setter Property="Background">
+      <Setter.Value>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Offset="0" Color="#FFFFFFBB" />
+          <GradientStop Offset="1" Color="#FFFFEE77" />
+        </LinearGradientBrush>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="ContentTemplate">
+      <DataTemplate DataType="ControlStyles:Relation">
+        <StackPanel Orientation="Horizontal">
+          <TextBlock Text="{Binding Path=Product.Name}" FontSize="6" />
+          <TextBlock Text=" &lt;- " FontSize="6" />
+          <TextBlock Text="{Binding Path=Customer.Name}" FontSize="6" />
+        </StackPanel>
+      </DataTemplate>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="yav:LabelControl">
+        <Border CornerRadius="5" Background="{TemplateBinding Background}" MinWidth="100">
+          <StackPanel Orientation="Vertical" Margin="5">
+            <TextBlock x:Name="LabelTextBlock"
+                       Text="{TemplateBinding LabelText}"
+                       TextAlignment="Center"
+                       FontSize="12"
+                       Margin="3" />
+            <ContentPresenter x:Name="contentPresenter"
+                              Content="{TemplateBinding Content}"
+                              ContentTemplate="{TemplateBinding ContentTemplate}" />
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="yav|LabelControl:selected /template/ TextBlock#LabelTextBlock">
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <Style Selector="yav|LabelControl:flipped /template/ ContentPresenter#contentPresenter">
+    <Setter Property="FlowDirection" Value="RightToLeft" />
+  </Style>
+
+  <Style Selector="yav|PortControl">
+    <Setter Property="Template">
+      <ControlTemplate TargetType="yav:PortControl">
+        <Border CornerRadius="5" Background="{TemplateBinding Background}"/>
+      </ControlTemplate>
+    </Setter>
+    <Setter Property="Background">
+      <Setter.Value>
+        <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+          <GradientStop Offset="0" Color="#FFFFFFBB" />
+          <GradientStop Offset="1" Color="#FFFFEE77" />
+        </LinearGradientBrush>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Transitions">
+      <Transitions>
+        <BrushTransition Property="Background" Duration="0:0:1"/>
+      </Transitions>
+    </Setter>
+  </Style>
+
+  <Style Selector="yav|PortControl:pointerover">
+    <Setter Property="Background">
+      <LinearGradientBrush StartPoint="0%,0%" EndPoint="0%,100%">
+        <GradientStop Offset="0" Color="#FFFFFFBB" />
+        <GradientStop Offset="1" Color="Black" />
+      </LinearGradientBrush>
+    </Setter>
+  </Style>
+
+  <Style Selector="yav|EdgeSegmentControl">
+    <Setter Property="ClipToBounds" Value="False"/>
+    <Setter Property="BorderBrush" Value="Transparent"/>
+    <Setter Property="Background">
+      <Setter.Value>
+        <LinearGradientBrush StartPoint="0,0" EndPoint="30,30" SpreadMethod="Repeat">
+          <GradientStop Color="Orange" Offset="0" />
+          <GradientStop Color="OrangeRed" Offset="0.5" />
+          <GradientStop Color="Orange" Offset="1" />
+          <LinearGradientBrush.Transform>
+            <TranslateTransform />
+          </LinearGradientBrush.Transform>
+        </LinearGradientBrush>
+      </Setter.Value>
+    </Setter>
+    <Setter Property="Template">
+      <ControlTemplate TargetType="yav:EdgeSegmentControl">
+        <Grid Margin="-2.5,0" ColumnDefinitions="*,Auto">
+          <Border CornerRadius="2.5" Background="{TemplateBinding Background}"
+                     BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
+          <Polygon Points="10,2.5 0,0 0,5"
+                   Fill="{TemplateBinding Background}"
+                   VerticalAlignment="Stretch"
+                   HorizontalAlignment="Right"
+                   IsVisible="False"
+                   Grid.Column="1" />
+        </Grid>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+
+  <Style Selector="yav|EdgeSegmentControl:nth-last-child(1)">
+    <Style Selector="^ /template/ Border">
+      <Setter Property="CornerRadius" Value="2.5,0,0,2.5" />
+    </Style>
+    <Style Selector="^ /template/ Polygon">
+      <Setter Property="IsVisible" Value="True" />
+    </Style>
+  </Style>
+
+  <Style Selector="yav|EdgeSegmentControl:selected">
+    <Setter Property="BorderBrush" Value="Blue" />
+    <Setter Property="BorderThickness" Value="1" />
+
+    <Style Selector="^:pointeroveredge">
+      <Setter Property="BorderThickness" Value="2" />
+    </Style>
+  </Style>
+
+</Styles>

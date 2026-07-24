@@ -1,0 +1,109 @@
+<!-- ************************************************************************ -->
+<!-- This demo file is part of yFiles for Avalonia 1.0.                           -->
+<!-- Copyright (c) 2000-2026 by yWorks GmbH, Vor dem Kreuzberg 28,          -->
+<!-- 72070 Tuebingen, Germany. All rights reserved.                           -->
+<!--                                                                          -->
+<!-- yFiles demo files exhibit yFiles for Avalonia functionalities. Any redistribution  -->
+<!-- of demo resource files, with or without modification, is not permitted.  -->
+<!--                                                                          -->
+<!-- Owners of a valid software license for a yFiles for Avalonia version that this     -->
+<!-- demo is shipped with are allowed to use the resource file as basis for   -->
+<!-- their own yFiles for Avalonia powered applications. Use of such programs is        -->
+<!-- governed by the rights and conditions as set out in the yFiles for Avalonia        -->
+<!-- license agreement.                                                       -->
+<!--                                                                          -->
+<!-- THIS SOFTWARE IS PROVIDED ''AS IS'' AND ANY EXPRESS OR IMPLIED           -->
+<!-- WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF     -->
+<!-- MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN  -->
+<!-- NO EVENT SHALL yWorks BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,    -->
+<!-- SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED -->
+<!-- TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR   -->
+<!-- PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF   -->
+<!-- LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING     -->
+<!-- NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS       -->
+<!-- SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.             -->
+<!--                                                                          -->
+<!-- ************************************************************************ -->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:models="using:yWorks.yFilesAvalonia.DemoBrowser.Models"
+             xmlns:vm="using:yWorks.yFilesAvalonia.DemoBrowser.ViewModels"
+             x:Class="yWorks.yFilesAvalonia.DemoBrowser.Views.DemoOverviewView"
+             x:DataType="vm:DemoOverviewViewModel"
+             Focusable="False">
+  <Panel Margin="24,0">
+    <ScrollViewer>
+      <ItemsControl ItemsSource="{Binding FilteredCategories}" Margin="0,50,0,0">
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="models:DemoCategory">
+            <StackPanel Spacing="12" Margin="0,0,0,16">
+              <TextBlock Text="{Binding Name}"
+                         FontSize="22"
+                         FontWeight="SemiBold" />
+
+              <ItemsControl ItemsSource="{Binding Demos}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <WrapPanel LineSpacing="20" ItemSpacing="16" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="models:DemoInfo">
+                    <Border Width="230"
+                            Margin="0,0,0,20"
+                            CornerRadius="8"
+                            Background="{DynamicResource PrimaryBackgroundBrush}"
+                            BoxShadow="0 4 14 #30000000">
+                      <Button Background="Transparent"
+                              BorderThickness="0"
+                              Padding="0"
+                              Cursor="Hand"
+                              Tag="{Binding}"
+                              ToolTip.Tip="{Binding Summary}"
+                              Click="DemoClicked">
+                        <StackPanel Spacing="10">
+                          <Border Width="230"
+                                  Height="200"
+                                  CornerRadius="8,8,0,0"
+                                  ClipToBounds="True">
+                            <Image Source="{Binding Screenshot}"
+                                   Stretch="UniformToFill"
+                                   HorizontalAlignment="Stretch"
+                                   VerticalAlignment="Stretch" />
+                          </Border>
+
+                          <TextBlock Text="{Binding Name}"
+                                     Height="35"
+                                     Margin="12,0,12,12"
+                                     TextWrapping="Wrap"
+                                     FontWeight="SemiBold"
+                                     HorizontalAlignment="Center"
+                                     TextAlignment="Center" />
+                        </StackPanel>
+                      </Button>
+                    </Border>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+
+    <Border x:Name="SearchContainer">
+      <StackPanel Orientation="Horizontal">
+        <Label Target="{Binding #searchBox}" Margin="5,0,0,0" VerticalAlignment="Center">Search:</Label>
+        <TextBox x:Name="searchBox" Width="300"
+   Text="{Binding SearchText, Mode=TwoWay}">
+          <TextBox.InnerRightContent>
+            <Button ToolTip.Tip="Clear search" IsVisible="{Binding !!SearchText.Length}" Command="{Binding ClearSearchTextCommand}" Width="18" Height="18" Margin="0,0,4,0" Background="Transparent" BorderBrush="Transparent" BorderThickness="0">
+              <PathIcon Data="{StaticResource Icon.Cross}" Foreground="{DynamicResource IconColor}" Height="12" VerticalAlignment="Center" HorizontalAlignment="Center" />
+            </Button>
+          </TextBox.InnerRightContent>
+        </TextBox>
+      </StackPanel>
+    </Border>
+  </Panel>
+</UserControl>
